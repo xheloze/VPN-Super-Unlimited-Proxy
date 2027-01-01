@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>VPN Super · 本地 demo 看板</title>
+<style>
+  body { font-family: Consolas, monospace; background:#0A0A0B; color:#D4D4D8; margin:24px; }
+  h1 { font-size:18px; color:#22D3EE; }
+  table { border-collapse: collapse; width:100%; font-size:12px; }
+  td, th { border:1px solid #232328; padding:4px 8px; text-align:left; }
+  th { color:#71717A; }
+  .badge { color:#4ADE80; }
+</style>
+</head>
+<body>
+<h1>VPN Super Unlimited Proxy · 节点看板（本地 demo）</h1>
+<p>数据源：docs/servers_full.json · docs/supx_alive.json</p>
+<p>过滤：<input id="region" placeholder="region 如 US" size="8">
+<select id="service"><option value="">全部 service</option>
+<option>supx_v20</option><option>supx_v21</option><option>supx_v22</option><option>supx_v23</option></select>
+<button onclick="load()">刷新</button> <span id="stat" class="badge"></span></p>
+<table id="t"><thead><tr><th>host</th><th>region</th><th>password</th><th>services</th><th>ports</th></tr></thead><tbody></tbody></table>
+<script>
+async function load(){
+  const r = document.getElementById('region').value.trim();
+  const s = document.getElementById('service').value;
+  const u = '/api/nodes?' + (r? 'region='+r:'') + (s? '&service='+s:'');
+  const j = await (await fetch(u)).json();
+  document.getElementById('stat').textContent = j.count + ' nodes';
+  const tb = document.querySelector('#t tbody'); tb.innerHTML = '';
+  for (const n of j.nodes.slice(0, 500)) {
+    const svcs = (n.services||[]).map(x=>x.id).join(',');
+    const ports = [...new Set((n.services||[]).flatMap(x=>x.ports||[]))].join(',');
+    tb.insertAdjacentHTML('beforeend',
+      `<tr><td>${n.host}</td><td>${n._region||''}</td><td>${n.password||''}</td><td>${svcs}</td><td>${ports}</td></tr>`);
+  }
+}
+load();
+</script>
+</body>
+</html>

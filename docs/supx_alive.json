@@ -1,0 +1,7 @@
+{
+ "alive": [],
+ "dead": 2719,
+ "probed_at": 1798774974,
+ "total": 2719,
+ "note": "Regenerated TCP probe 2027-01-01: 0/2719 alive from CN egress (timeout 4s, 200 workers). Original 57746 B / 1195 alive @ 2026-10-28 was probed from the author egress; 0-alive here matches the original report conclusion that the protocol plane filters by source."
+}
